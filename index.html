@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SkyCast — a premium cinematic weather dashboard." />
+  <meta name="theme-color" content="#050505" />
+  <title>SkyCast — Premium Weather Dashboard</title>
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Inline SVG sprite: one consistent line-icon language across the whole UI. -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" />
+    </symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24">
+      <path d="M7 18.5h10a4 4 0 0 0 .4-7.98A6 6 0 0 0 6.1 8.6 4.95 4.95 0 0 0 7 18.5Z" />
+    </symbol>
+    <symbol id="icon-partly-cloudy" viewBox="0 0 24 24">
+      <circle cx="8" cy="8" r="3.2" />
+      <path d="M8 1.8v1.4M2.2 8h1.4M12.4 8h1.4M3.9 3.9l1 1M13.1 3.9l-1 1" />
+      <path d="M8.5 20h8.7a3.4 3.4 0 0 0 .3-6.8A5.2 5.2 0 0 0 7.6 11.3 4.35 4.35 0 0 0 8.5 20Z" />
+    </symbol>
+    <symbol id="icon-rain" viewBox="0 0 24 24">
+      <path d="M7 15h10a4 4 0 0 0 .4-7.98A6 6 0 0 0 6.1 5.6 4.95 4.95 0 0 0 7 15Z" />
+      <path d="m8.5 18-1 2.5M12 18l-1 2.5M15.5 18l-1 2.5" />
+    </symbol>
+    <symbol id="icon-snow" viewBox="0 0 24 24">
+      <path d="M7 14.5h10a4 4 0 0 0 .4-7.98A6 6 0 0 0 6.1 5.1 4.95 4.95 0 0 0 7 14.5Z" />
+      <path d="M9 18.5v3M7.5 19.25l3 1.5M10.5 19.25l-3 1.5M15 18.5v3M13.5 19.25l3 1.5M16.5 19.25l-3 1.5" />
+    </symbol>
+    <symbol id="icon-storm" viewBox="0 0 24 24">
+      <path d="M7 14.5h10a4 4 0 0 0 .4-7.98A6 6 0 0 0 6.1 5.1 4.95 4.95 0 0 0 7 14.5Z" />
+      <path d="m13 16-3 4h3l-1.5 3" />
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="6.8" />
+      <path d="m20 20-4.2-4.2" />
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M19 10.2c0 5.1-7 11.3-7 11.3S5 15.3 5 10.2a7 7 0 1 1 14 0Z" />
+      <circle cx="12" cy="10" r="2.4" />
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="2.5" />
+      <path d="M8 3v4M16 3v4M3 10h18" />
+    </symbol>
+    <symbol id="icon-droplet" viewBox="0 0 24 24">
+      <path d="M12 2.8s6 6.2 6 10.2a6 6 0 0 1-12 0c0-4 6-10.2 6-10.2Z" />
+    </symbol>
+    <symbol id="icon-wind" viewBox="0 0 24 24">
+      <path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8a2.5 2.5 0 1 1-2.5 2.5" />
+    </symbol>
+    <symbol id="icon-thermometer" viewBox="0 0 24 24">
+      <path d="M14 14.9V5a2 2 0 1 0-4 0v9.9a4 4 0 1 0 4 0Z" />
+      <path d="M12 9.5v6" />
+    </symbol>
+    <symbol id="icon-uv" viewBox="0 0 24 24">
+      <circle cx="12" cy="11" r="3.6" />
+      <path d="M12 2v2M4.6 4.6 6 6M2.5 11h2M19.5 11h2M17.4 4.6 16 6M4 20h16" />
+    </symbol>
+    <symbol id="icon-sunrise" viewBox="0 0 24 24">
+      <path d="M12 3v4M5.3 5.3 7.7 7.7M3 12h2M19 12h2M18.7 5.3 16.3 7.7" />
+      <path d="M7.5 17.5a4.5 4.5 0 0 1 9 0M3 20.5h18" />
+    </symbol>
+    <symbol id="icon-sunset" viewBox="0 0 24 24">
+      <path d="M12 2.5v3.5M5.3 6.5 7.7 8.9M2.5 12h2M19.5 12h2M18.7 6.5 16.3 8.9" />
+      <path d="M7.5 16.5a4.5 4.5 0 0 1 9 0M3 20.5h18" />
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7" />
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M5 5 19 19M19 5 5 19" />
+    </symbol>
+    <symbol id="icon-locate" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="7" />
+      <circle cx="12" cy="12" r="2.2" />
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+    </symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+      <a class="brand" href="#overview" aria-label="SkyCast home">
+        <span class="brand__icon" aria-hidden="true">
+          <svg class="icon"><use href="#icon-partly-cloudy" /></svg>
+        </span>
+        <span class="brand__name">Sky<span>Cast</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="main-nav__link is-active" href="#overview">Overview</a>
+        <a class="main-nav__link" href="#hourly">Hourly</a>
+        <a class="main-nav__link" href="#weekly">7-Day</a>
+      </nav>
+
+      <div class="header-controls">
+        <form class="search" id="search-form" role="search">
+          <svg class="icon search__icon" aria-hidden="true"><use href="#icon-search" /></svg>
+          <label class="sr-only" for="city-search">Search for a city</label>
+          <input
+            class="search__input"
+            id="city-search"
+            type="search"
+            placeholder="Search a city…"
+            autocomplete="off"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="search-suggestions"
+            aria-autocomplete="list"
+          />
+          <button class="search__clear" id="search-clear" type="button" aria-label="Clear search" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#icon-close" /></svg>
+          </button>
+          <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="City suggestions" hidden></div>
+        </form>
+
+        <button class="location-btn" id="location-btn" type="button" aria-label="Use my current location" title="Use my current location">
+          <svg class="icon" aria-hidden="true"><use href="#icon-locate" /></svg>
+        </button>
+
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button class="unit-toggle__btn is-active" type="button" data-unit="celsius" aria-pressed="true">°C</button>
+          <button class="unit-toggle__btn" type="button" data-unit="fahrenheit" aria-pressed="false">°F</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard" id="overview">
+      <!-- Live data status: loading, error and retry feedback. -->
+      <div class="weather-status" id="weather-status" role="status" aria-live="polite" hidden>
+        <span class="weather-status__spinner" aria-hidden="true"></span>
+        <span id="weather-status-text">Loading live weather…</span>
+        <button class="weather-status__retry" id="weather-status-retry" type="button" hidden>Retry</button>
+      </div>
+
+      <!-- ================= HERO ================= -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <figure class="hero__media">
+          <img
+            class="hero__image"
+            id="hero-image"
+            src="assets/weather-cloudy.jpg"
+            alt="Weather backdrop for current conditions"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            data-scene="cloudy"
+          />
+          <span class="hero__scrim" aria-hidden="true"></span>
+        </figure>
+
+        <div class="hero__content">
+          <div class="hero__topline">
+            <p class="hero__location" data-location>
+              <svg class="icon" aria-hidden="true"><use href="#icon-pin" /></svg>
+              <span>—</span>
+            </p>
+            <p class="hero__datetime">
+              <svg class="icon" aria-hidden="true"><use href="#icon-calendar" /></svg>
+              <time>—</time>
+            </p>
+          </div>
+
+          <div class="hero__main">
+            <div class="hero__identity">
+              <p class="eyebrow" data-eyebrow>Current conditions</p>
+              <h1 class="hero__temp" id="hero-heading" data-hero-temp>—</h1>
+              <p class="hero__condition" data-condition><span>—</span></p>
+              <p class="hero__note" data-note>Loading live conditions…</p>
+            </div>
+
+            <div class="hero__aside">
+              <div class="hero__preview-banner" data-preview-banner hidden>
+                <span data-preview-label>Viewing photo · live weather unchanged</span>
+                <button class="hero__preview-reset" type="button" data-preview-reset aria-label="Reset backdrop to current conditions">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-close" /></svg>
+                </button>
+              </div>
+
+              <div class="hero__summary">
+                <span>High <strong data-high>—</strong></span>
+                <span class="hero__summary-divider" aria-hidden="true"></span>
+                <span>Low <strong data-low>—</strong></span>
+                <span class="hero__summary-divider" aria-hidden="true"></span>
+                <span>Feels like <strong data-feels>—</strong></span>
+              </div>
+
+              <div class="scene-switcher" role="group" aria-label="Weather backdrop preview">
+                <span class="scene-switcher__label">Backdrop</span>
+                <div class="scene-switcher__buttons">
+                  <button class="scene-switcher__btn" type="button" data-scene="sunny" aria-label="Show sunny backdrop" title="Sunny">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-sun" /></svg>
+                  </button>
+                  <button class="scene-switcher__btn" type="button" data-scene="partly-cloudy" aria-label="Show partly cloudy backdrop" title="Partly cloudy">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-partly-cloudy" /></svg>
+                  </button>
+                  <button class="scene-switcher__btn" type="button" data-scene="cloudy" aria-label="Show cloudy backdrop" title="Cloudy">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-cloud" /></svg>
+                  </button>
+                  <button class="scene-switcher__btn" type="button" data-scene="rainy" aria-label="Show rainy backdrop" title="Rain">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-rain" /></svg>
+                  </button>
+                  <button class="scene-switcher__btn" type="button" data-scene="storm" aria-label="Show thunderstorm backdrop" title="Thunderstorm">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-storm" /></svg>
+                  </button>
+                  <button class="scene-switcher__btn" type="button" data-scene="snowy" aria-label="Show snowy backdrop" title="Snow">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-snow" /></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="forecast-layout">
+        <!-- ================= HOURLY ================= -->
+        <section class="card section--hourly" id="hourly" aria-labelledby="hourly-heading">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Next 24 hours</p>
+              <h2 class="section-title" id="hourly-heading">Hourly forecast</h2>
+            </div>
+            <span class="section-hint">
+              Scroll
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-chevron" /></svg>
+            </span>
+          </div>
+          <div class="hourly-track" id="hourly-track" tabindex="0" aria-label="Hourly forecast, scrollable">
+            <!-- Hour cards rendered by script.js -->
+          </div>
+        </section>
+
+        <!-- ================= 7-DAY ================= -->
+        <section class="card section--weekly" id="weekly" aria-labelledby="weekly-heading">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Week ahead</p>
+              <h2 class="section-title" id="weekly-heading">7-day forecast</h2>
+            </div>
+            <span class="section-hint">High / Low</span>
+          </div>
+          <div class="weekly-list" id="weekly-list">
+            <!-- Day rows rendered by script.js -->
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= METRICS ================= -->
+      <section class="metrics-section" aria-labelledby="metrics-heading">
+        <div class="section-head section-head--standalone">
+          <div>
+            <p class="eyebrow">At a glance</p>
+            <h2 class="section-title" id="metrics-heading">Weather details</h2>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <div class="metric-card__top">
+              <span class="metric-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-droplet" /></svg></span>
+              <span class="metric-card__tag">Air</span>
+            </div>
+            <p class="metric-card__label">Humidity</p>
+            <p class="metric-card__value" data-metric="humidity">—</p>
+            <p class="metric-card__foot">Current relative humidity</p>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-card__top">
+              <span class="metric-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-wind" /></svg></span>
+              <span class="metric-card__tag">Air</span>
+            </div>
+            <p class="metric-card__label">Wind speed</p>
+            <p class="metric-card__value" data-metric="wind">—</p>
+            <p class="metric-card__foot">Wind at 10 m</p>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-card__top">
+              <span class="metric-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-thermometer" /></svg></span>
+              <span class="metric-card__tag">Thermal</span>
+            </div>
+            <p class="metric-card__label">Feels like</p>
+            <p class="metric-card__value" data-metric="feels">—</p>
+            <p class="metric-card__foot">Apparent temperature</p>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-card__top">
+              <span class="metric-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-uv" /></svg></span>
+              <span class="metric-card__tag">Sun</span>
+            </div>
+            <p class="metric-card__label">UV index</p>
+            <p class="metric-card__value" data-metric="uv">—</p>
+            <p class="metric-card__foot">Current UV exposure</p>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-card__top">
+              <span class="metric-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-sunrise" /></svg></span>
+              <span class="metric-card__tag">Sun</span>
+            </div>
+            <p class="metric-card__label">Sunrise</p>
+            <p class="metric-card__value" data-metric="sunrise">—</p>
+            <p class="metric-card__foot">Morning light</p>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-card__top">
+              <span class="metric-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-sunset" /></svg></span>
+              <span class="metric-card__tag">Sun</span>
+            </div>
+            <p class="metric-card__label">Sunset</p>
+            <p class="metric-card__value" data-metric="sunset">—</p>
+            <p class="metric-card__foot">Evening light</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="site-footer__brand">
+        <span class="site-footer__mark" aria-hidden="true">
+          <svg class="icon"><use href="#icon-partly-cloudy" /></svg>
+        </span>
+        <span>SkyCast</span>
+      </div>
+      <p class="site-footer__credit">
+        Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+        <span class="site-footer__dot" aria-hidden="true">·</span>
+        Live data, no API key
+      </p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="api.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

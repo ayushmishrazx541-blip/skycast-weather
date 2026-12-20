@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Weather image unavailable">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#181818" />
+      <stop offset="1" stop-color="#080808" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)" />
+  <g fill="none" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M660 470h280a95 95 0 0 0 10-190 145 145 0 0 0-275-35A118 118 0 0 0 660 470Z" />
+    <path d="M720 530v70M800 530v70M880 530v70" />
+  </g>
+</svg>
